@@ -1,9 +1,11 @@
 import Foundation
 
 class AuthServiceFactory {
-    static func makeAuthManager() -> AuthManagerProtocol {
-        #if DEBUG
-        return CustomAuthManager()
+    
+    static func makeAuthManager() -> LoginRepositoryProtocol {
+        
+#if DEBUG
+        return LoginRepository()
         #else
         return FirebaseAuthManager()
         #endif
