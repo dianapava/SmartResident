@@ -1,0 +1,53 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name Networking
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import Foundation
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public class NetworkingClient {
+  public init()
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func request<T>(_ request: Networking.NetworkingRequest, completion: @escaping (Swift.Result<T, Networking.NetworkingError>) -> Swift.Void) where T : Swift.Decodable, T : Swift.Encodable
+  #endif
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public func request<T>(_ request: Networking.NetworkingRequest) async throws -> T where T : Swift.Decodable, T : Swift.Encodable
+  #endif
+  @objc deinit
+}
+public enum NetworkingError : Swift.Error {
+  case invalidURL
+  case invalidResponse
+  case decodingError
+  public static func == (a: Networking.NetworkingError, b: Networking.NetworkingError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum HTTPMethod : Swift.String {
+  case get
+  case post
+  case put
+  case delete
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.String)
+  #endif
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct NetworkingRequest {
+  public let url: Swift.String
+  public let httpMethod: Networking.HTTPMethod
+  public let body: [Swift.String : Any]
+  public let headers: [Swift.String : Swift.String]
+}
+extension Networking.NetworkingError : Swift.Equatable {}
+extension Networking.NetworkingError : Swift.Hashable {}
+extension Networking.HTTPMethod : Swift.Equatable {}
+extension Networking.HTTPMethod : Swift.Hashable {}
+extension Networking.HTTPMethod : Swift.RawRepresentable {}
